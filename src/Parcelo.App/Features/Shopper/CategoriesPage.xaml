@@ -1,9 +1,123 @@
 <?xml version="1.0" encoding="utf-8" ?>
-<!-- S9. Design: docs/design/Categories.dc.html -->
+<!--
+    S9 category browsing. Design: docs/design/Categories.dc.html.
+    Top-level categories down the side; the chosen one's sub-categories beside them.
+    Not here yet: "For you" and the "Popular in" shortcuts (they need filters, S15).
+-->
 <ContentPage x:Class="Parcelo.Features.Shopper.CategoriesPage"
-             Title="Categories">
-    <VerticalStackLayout Padding="16" Spacing="{StaticResource Space2}">
-        <Label Text="Categories" Style="{StaticResource Heading1}" />
-        <Label Text="Not built yet." Style="{StaticResource MutedLabel}" />
-    </VerticalStackLayout>
+             xmlns:vm="clr-namespace:Parcelo.Core.ViewModels.Shopper;assembly=Parcelo.Core"
+             xmlns:models="clr-namespace:Parcelo.Core.Models;assembly=Parcelo.Core"
+             xmlns:controls="clr-namespace:Parcelo.Controls"
+             xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+             x:DataType="vm:CategoriesViewModel"
+             Title="{Binding Title}"
+             Shell.NavBarIsVisible="False">
+
+    <ContentPage.Behaviors>
+        <toolkit:EventToCommandBehavior EventName="Appearing" Command="{Binding AppearingCommand}" />
+    </ContentPage.Behaviors>
+
+    <Grid RowDefinitions="Auto,*">
+
+        <VerticalStackLayout Grid.Row="0" Padding="16,12,16,12" Spacing="12"
+                             BackgroundColor="{AppThemeBinding Light={StaticResource Surface}, Dark={StaticResource SurfaceDark}}">
+            <Label Text="Categories" Style="{StaticResource Heading1}" FontSize="24" />
+            <controls:SearchField Text="{Binding SearchText}" Command="{Binding SearchCommand}" />
+        </VerticalStackLayout>
+
+        <!-- Loading -->
+        <Grid Grid.Row="1" ColumnDefinitions="128,*" IsVisible="{Binding IsLoading}" SemanticProperties.Description="Loading">
+            <VerticalStackLayout Spacing="12" Padding="16">
+                <BoxView Style="{StaticResource PlaceholderBox}" HeightRequest="24" />
+                <BoxView Style="{StaticResource PlaceholderBox}" HeightRequest="24" />
+                <BoxView Style="{StaticResource PlaceholderBox}" HeightRequest="24" />
+                <BoxView Style="{StaticResource PlaceholderBox}" HeightRequest="24" />
+                <BoxView Style="{StaticResource PlaceholderBox}" HeightRequest="24" />
+            </VerticalStackLayout>
+            <Grid Grid.Column="1" ColumnDefinitions="*,*,*" RowDefinitions="96,96" ColumnSpacing="12" RowSpacing="12" Padding="16">
+                <BoxView Style="{StaticResource PlaceholderBox}" />
+                <BoxView Grid.Column="1" Style="{StaticResource PlaceholderBox}" />
+                <BoxView Grid.Column="2" Style="{StaticResource PlaceholderBox}" />
+                <BoxView Grid.Row="1" Style="{StaticResource PlaceholderBox}" />
+                <BoxView Grid.Row="1" Grid.Column="1" Style="{StaticResource PlaceholderBox}" />
+            </Grid>
+        </Grid>
+
+        <!-- Couldn't load -->
+        <VerticalStackLayout Grid.Row="1" IsVisible="{Binding HasError}" Padding="24" Spacing="16" VerticalOptions="Center">
+            <Label Text="{Binding ErrorMessage}" HorizontalTextAlignment="Center" />
+            <Button Text="Try again" Command="{Binding RetryCommand}" HorizontalOptions="Center" />
+        </VerticalStackLayout>
+
+        <Grid Grid.Row="1" ColumnDefinitions="128,*" IsVisible="{Binding ShowContent}">
+
+            <!-- Top level -->
+            <CollectionView Grid.Column="0" ItemsSource="{Binding TopLevel}" SelectionMode="None"
+                            BackgroundColor="{AppThemeBinding Light={StaticResource Ground}, Dark={StaticResource GroundDark}}">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="vm:CategoryChoice">
+                        <Grid MinimumHeightRequest="52" Padding="16,0,8,0" BackgroundColor="Transparent"
+                              SemanticProperties.Description="{Binding Name}">
+                            <Grid.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="OnTopLevelTapped" CommandParameter="{Binding .}" />
+                            </Grid.GestureRecognizers>
+                            <Grid.Triggers>
+                                <DataTrigger TargetType="Grid" Binding="{Binding IsSelected}" Value="True">
+                                    <Setter Property="BackgroundColor"
+                                            Value="{AppThemeBinding Light={StaticResource Surface}, Dark={StaticResource SurfaceDark}}" />
+                                </DataTrigger>
+                            </Grid.Triggers>
+                            <Label Text="{Binding Name}" FontFamily="HankenMedium" FontSize="14" VerticalOptions="Center">
+                                <Label.Triggers>
+                                    <DataTrigger TargetType="Label" Binding="{Binding IsSelected}" Value="True">
+                                        <Setter Property="FontFamily" Value="HankenBold" />
+                                        <Setter Property="TextColor"
+                                                Value="{AppThemeBinding Light={StaticResource Green}, Dark={StaticResource AccentDark}}" />
+                                    </DataTrigger>
+                                </Label.Triggers>
+                            </Label>
+                        </Grid>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+                <CollectionView.EmptyView>
+                    <Label Text="No categories yet." Style="{StaticResource MutedLabel}" Padding="16" />
+                </CollectionView.EmptyView>
+            </CollectionView>
+
+            <!-- The chosen category -->
+            <ScrollView Grid.Column="1"
+                        BackgroundColor="{AppThemeBinding Light={StaticResource Surface}, Dark={StaticResource SurfaceDark}}">
+                <VerticalStackLayout Padding="16" Spacing="12">
+                    <Grid ColumnDefinitions="*,Auto">
+                        <Label Text="{Binding SelectedName}" Style="{StaticResource Heading2}" VerticalOptions="Center" />
+                        <Button Grid.Column="1" Text="View all" Style="{StaticResource LinkButton}"
+                                Command="{Binding ViewAllCommand}" />
+                    </Grid>
+                    <FlexLayout BindableLayout.ItemsSource="{Binding Children}" Wrap="Wrap" Margin="-6,0">
+                        <BindableLayout.ItemTemplate>
+                            <DataTemplate x:DataType="models:Category">
+                                <VerticalStackLayout FlexLayout.Basis="33.3%" Padding="6" Spacing="6"
+                                                     SemanticProperties.Description="{Binding Name}">
+                                    <VerticalStackLayout.GestureRecognizers>
+                                        <TapGestureRecognizer Tapped="OnCategoryTapped" CommandParameter="{Binding .}" />
+                                    </VerticalStackLayout.GestureRecognizers>
+                                    <Border HeightRequest="64" StrokeShape="RoundRectangle 14"
+                                            BackgroundColor="{AppThemeBinding Light={StaticResource Ground}, Dark={StaticResource GroundDark}}">
+                                        <Label Text="{Binding Initial}" Style="{StaticResource Heading3}"
+                                               HorizontalOptions="Center" VerticalOptions="Center"
+                                               TextColor="{AppThemeBinding Light={StaticResource GoodText}, Dark={StaticResource AccentDark}}" />
+                                    </Border>
+                                    <Label Text="{Binding Name}" FontFamily="HankenMedium" FontSize="13"
+                                           HorizontalTextAlignment="Center" MaxLines="2" LineBreakMode="TailTruncation" />
+                                </VerticalStackLayout>
+                            </DataTemplate>
+                        </BindableLayout.ItemTemplate>
+                    </FlexLayout>
+                    <Label Text="{Binding SelectedName, StringFormat='Everything in {0} is under View all.'}"
+                           Style="{StaticResource MutedLabel}"
+                           IsVisible="{Binding HasChildren, Converter={toolkit:InvertedBoolConverter}}" />
+                </VerticalStackLayout>
+            </ScrollView>
+        </Grid>
+    </Grid>
 </ContentPage>

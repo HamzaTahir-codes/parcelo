@@ -56,8 +56,9 @@ swappable.
   `AppShell.xaml`, tokens and styles in `Resources/Styles/`, fonts and icons in `Resources/`.
 - `src/Parcelo.Core` is plain `net11.0` (namespace `Parcelo.Core`): models, view models, service
   interfaces. No MAUI types here.
-- Built so far: the design system as MAUI resources, the shopper bottom bar with stub pages, the
-  view-model pattern on Home, `Money`, and the database schema (not applied yet). No screen is built yet.
+- Built so far: the design system, the database schema, and the shopper browsing screens: Home (S8),
+  Categories (S9), search results with typo matching (S11, S14, S16) and the product page (S18–S21, S29,
+  add to cart). Cart, Orders and Account tabs are still stubs. App ID: `com.parcelo.app`.
 - **Server: Supabase** (project "Parcelo"), used straight from the app with the `Supabase` C# client. No API
   of our own. Get the client only from `Backend/SupabaseClientProvider`. URL and publishable key live in
   `Resources/Raw/supabase.json`; the secret (service_role) key never goes in the app or the repo. Every

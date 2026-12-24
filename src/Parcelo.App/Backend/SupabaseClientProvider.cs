@@ -9,6 +9,7 @@ public sealed class SupabaseClientProvider
     private readonly SecureStorageSessionPersistence _sessions;
     private readonly SemaphoreSlim _gate = new(1, 1);
     private Supabase.Client? _client;
+    private SupabaseSettings? _settings;
 
     public SupabaseClientProvider(SecureStorageSessionPersistence sessions)
     {
@@ -39,6 +40,7 @@ public sealed class SupabaseClientProvider
             });
 
             await client.InitializeAsync();
+            _settings = settings;
             _client = client;
             return client;
         }
@@ -46,5 +48,15 @@ public sealed class SupabaseClientProvider
         {
             _gate.Release();
         }
+    }
+
+    /// <summary>The address of a file in a public bucket, such as a product photo. Call after <see cref="GetAsync"/>.</summary>
+    public string PublicFileUrl(string bucket, string path)
+    {
+        if (path.StartsWith("https://", StringComparison.OrdinalIgnoreCase))
+            return path;
+        var root = (_settings ?? throw new InvalidOperationException("Call GetAsync first.")).Url.TrimEnd('/');
+        var escaped = string.Join('/', path.Split('/', StringSplitOptions.RemoveEmptyEntries).Select(Uri.EscapeDataString));
+        return $"{root}/storage/v1/object/public/{bucket}/{escaped}";
     }
 }

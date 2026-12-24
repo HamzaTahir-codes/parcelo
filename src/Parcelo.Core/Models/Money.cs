@@ -31,6 +31,9 @@ public readonly record struct Money
     /// <summary>Rounds to cents, half away from zero, as shoppers expect on receipts.</summary>
     public Money Round() => new(Math.Round(Amount, 2, MidpointRounding.AwayFromZero), Currency);
 
+    /// <summary>For people: the currency's own symbol with the device's number format, for example $89.00 or 89,00 €.</summary>
+    public string Display() => MoneyFormat.Format(this, System.Globalization.CultureInfo.CurrentCulture);
+
     public override string ToString() => $"{Amount:0.00} {Currency}";
 
     private static Money Same(Money a, Money b) =>

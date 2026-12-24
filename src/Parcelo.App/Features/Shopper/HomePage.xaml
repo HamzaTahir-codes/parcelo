@@ -1,14 +1,131 @@
 <?xml version="1.0" encoding="utf-8" ?>
-<!-- S8 home feed. Design: docs/design/Main.dc.html -->
+<!--
+    S8 home feed. Design: docs/design/Main.dc.html (loading: HomeLoading.dc.html).
+    One slim deals strip, then categories, then products. No big banners.
+    Not here yet: wishlist and notification buttons, "Deliver to", the order on its way and "Buy again"
+    (they arrive with those features).
+-->
 <ContentPage x:Class="Parcelo.Features.Shopper.HomePage"
              xmlns:vm="clr-namespace:Parcelo.Core.ViewModels.Shopper;assembly=Parcelo.Core"
+             xmlns:models="clr-namespace:Parcelo.Core.Models;assembly=Parcelo.Core"
+             xmlns:controls="clr-namespace:Parcelo.Controls"
+             xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
              x:DataType="vm:HomeViewModel"
-             Title="{Binding Title}">
-    <VerticalStackLayout Padding="16" Spacing="{StaticResource Space2}">
-        <Label Text="{Binding Title}" Style="{StaticResource Heading1}" />
-        <Label Text="Not built yet." Style="{StaticResource MutedLabel}" />
-        <Border Style="{StaticResource StatusDeal}">
-            <Label Text="25% off" Style="{StaticResource StatusText}" TextColor="{StaticResource Ink}" />
-        </Border>
-    </VerticalStackLayout>
+             Title="{Binding Title}"
+             Shell.NavBarIsVisible="False">
+
+    <ContentPage.Behaviors>
+        <toolkit:EventToCommandBehavior EventName="Appearing" Command="{Binding AppearingCommand}" />
+    </ContentPage.Behaviors>
+
+    <Grid RowDefinitions="Auto,*">
+
+        <!-- Header: wordmark and search -->
+        <VerticalStackLayout Grid.Row="0" Padding="16,12,16,12" Spacing="12"
+                             BackgroundColor="{AppThemeBinding Light={StaticResource Surface}, Dark={StaticResource SurfaceDark}}">
+            <Label Text="parcelo" Style="{StaticResource Wordmark}" SemanticProperties.HeadingLevel="Level1" />
+            <controls:SearchField Text="{Binding SearchText}" Command="{Binding SearchCommand}" />
+        </VerticalStackLayout>
+
+        <!-- Loading: blocks the shape of the feed (P2) -->
+        <VerticalStackLayout Grid.Row="1" IsVisible="{Binding IsLoading}" Spacing="8" Padding="0,8,0,0"
+                             SemanticProperties.Description="Loading">
+            <BoxView Style="{StaticResource PlaceholderBox}" HeightRequest="64" CornerRadius="0" />
+            <Grid ColumnDefinitions="*,*,*,*,*" ColumnSpacing="8" Padding="16">
+                <BoxView Grid.Column="0" Style="{StaticResource PlaceholderBox}" HeightRequest="64" />
+                <BoxView Grid.Column="1" Style="{StaticResource PlaceholderBox}" HeightRequest="64" />
+                <BoxView Grid.Column="2" Style="{StaticResource PlaceholderBox}" HeightRequest="64" />
+                <BoxView Grid.Column="3" Style="{StaticResource PlaceholderBox}" HeightRequest="64" />
+                <BoxView Grid.Column="4" Style="{StaticResource PlaceholderBox}" HeightRequest="64" />
+            </Grid>
+            <Grid ColumnDefinitions="*,*" RowDefinitions="230,230" ColumnSpacing="12" RowSpacing="12" Padding="16,0">
+                <BoxView Grid.Row="0" Grid.Column="0" Style="{StaticResource PlaceholderBox}" CornerRadius="14" />
+                <BoxView Grid.Row="0" Grid.Column="1" Style="{StaticResource PlaceholderBox}" CornerRadius="14" />
+                <BoxView Grid.Row="1" Grid.Column="0" Style="{StaticResource PlaceholderBox}" CornerRadius="14" />
+                <BoxView Grid.Row="1" Grid.Column="1" Style="{StaticResource PlaceholderBox}" CornerRadius="14" />
+            </Grid>
+        </VerticalStackLayout>
+
+        <!-- Couldn't load -->
+        <VerticalStackLayout Grid.Row="1" IsVisible="{Binding HasError}" Padding="24" Spacing="16"
+                             VerticalOptions="Center">
+            <Label Text="{Binding ErrorMessage}" HorizontalTextAlignment="Center" />
+            <Button Text="Try again" Command="{Binding RefreshCommand}" HorizontalOptions="Center" />
+        </VerticalStackLayout>
+
+        <!-- The feed -->
+        <RefreshView Grid.Row="1" IsVisible="{Binding ShowContent}"
+                     IsRefreshing="{Binding IsBusy}" Command="{Binding RefreshCommand}">
+            <ScrollView>
+                <VerticalStackLayout Spacing="8" Padding="0,8,0,16">
+
+                    <!-- Deals strip (S16) -->
+                    <Border Style="{StaticResource DealsStripBox}" IsVisible="{Binding HasDeals}"
+                            SemanticProperties.Description="{Binding Deals.Title, StringFormat='{0}. Open deals'}">
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding OpenDealsCommand}" />
+                        </Border.GestureRecognizers>
+                        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+                            <VerticalStackLayout>
+                                <Label Text="{Binding Deals.Title}" Style="{StaticResource Heading3}" FontSize="19"
+                                       TextColor="{StaticResource Ink}" />
+                                <Label Text="{Binding Deals.Subtitle}" FontSize="14" TextColor="{StaticResource Ink}" />
+                            </VerticalStackLayout>
+                            <Image Grid.Column="1" Source="icon_chevron.png" WidthRequest="20" HeightRequest="20"
+                                   VerticalOptions="Center" />
+                        </Grid>
+                    </Border>
+
+                    <!-- Category shortcuts -->
+                    <Border Style="{StaticResource Section}" IsVisible="{Binding HasShortcuts}">
+                        <FlexLayout BindableLayout.ItemsSource="{Binding Shortcuts}" JustifyContent="SpaceBetween">
+                            <BindableLayout.ItemTemplate>
+                                <DataTemplate x:DataType="models:Category">
+                                    <VerticalStackLayout WidthRequest="64" Spacing="6"
+                                                         SemanticProperties.Description="{Binding Name}">
+                                        <VerticalStackLayout.GestureRecognizers>
+                                            <TapGestureRecognizer Tapped="OnCategoryTapped" CommandParameter="{Binding .}" />
+                                        </VerticalStackLayout.GestureRecognizers>
+                                        <Border HeightRequest="56" WidthRequest="56" StrokeShape="RoundRectangle 28"
+                                                BackgroundColor="{AppThemeBinding Light={StaticResource GoodTint}, Dark={StaticResource BorderDark}}">
+                                            <Label Text="{Binding Initial}" Style="{StaticResource Heading3}"
+                                                   HorizontalOptions="Center" VerticalOptions="Center"
+                                                   TextColor="{AppThemeBinding Light={StaticResource GoodText}, Dark={StaticResource AccentDark}}" />
+                                        </Border>
+                                        <Label Text="{Binding Name}" FontFamily="HankenMedium" FontSize="13"
+                                               HorizontalTextAlignment="Center" LineBreakMode="TailTruncation" />
+                                    </VerticalStackLayout>
+                                </DataTemplate>
+                            </BindableLayout.ItemTemplate>
+                        </FlexLayout>
+                    </Border>
+
+                    <!-- Picked for you -->
+                    <Border Style="{StaticResource Section}" Padding="10,12,10,10">
+                        <VerticalStackLayout>
+                            <Grid ColumnDefinitions="*,Auto" Padding="6,0">
+                                <Label Text="Picked for you" Style="{StaticResource Heading2}" VerticalOptions="Center" />
+                                <Button Grid.Column="1" Text="See all" Style="{StaticResource LinkButton}"
+                                        Command="{Binding SeeAllCommand}" IsVisible="{Binding IsEmpty, Converter={toolkit:InvertedBoolConverter}}" />
+                            </Grid>
+                            <Label Text="Nothing to show yet. Products appear here once stores add them."
+                                   Style="{StaticResource MutedLabel}" Padding="6,8" IsVisible="{Binding IsEmpty}" />
+                            <FlexLayout BindableLayout.ItemsSource="{Binding Picked}" Wrap="Wrap">
+                                <BindableLayout.ItemTemplate>
+                                    <DataTemplate x:DataType="models:ProductCard">
+                                        <controls:ProductTile FlexLayout.Basis="50%" Padding="6">
+                                            <controls:ProductTile.GestureRecognizers>
+                                                <TapGestureRecognizer Tapped="OnProductTapped" CommandParameter="{Binding .}" />
+                                            </controls:ProductTile.GestureRecognizers>
+                                        </controls:ProductTile>
+                                    </DataTemplate>
+                                </BindableLayout.ItemTemplate>
+                            </FlexLayout>
+                        </VerticalStackLayout>
+                    </Border>
+
+                </VerticalStackLayout>
+            </ScrollView>
+        </RefreshView>
+    </Grid>
 </ContentPage>

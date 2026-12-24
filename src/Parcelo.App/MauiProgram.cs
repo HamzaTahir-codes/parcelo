@@ -1,6 +1,9 @@
 using CommunityToolkit.Maui;
 using Microsoft.Extensions.Logging;
 using Parcelo.Backend;
+using Parcelo.Backend.Catalogue;
+using Parcelo.Core.Services;
+using Parcelo.Services;
 using Parcelo.Core.ViewModels.Shopper;
 using Parcelo.Features.Shopper;
 
@@ -31,9 +34,20 @@ namespace Parcelo
             // Supabase: one client for the whole app, started on first use.
             builder.Services.AddSingleton<SecureStorageSessionPersistence>();
             builder.Services.AddSingleton<SupabaseClientProvider>();
+            builder.Services.AddSingleton<SupabaseCatalogService>();
+            builder.Services.AddSingleton<ICatalogService>(s => s.GetRequiredService<SupabaseCatalogService>());
+            builder.Services.AddSingleton<ICartService>(s => s.GetRequiredService<SupabaseCatalogService>());
+            builder.Services.AddSingleton<ISessionService, SupabaseSessionService>();
+
+            // App services the view models use through interfaces in Core.
+            builder.Services.AddSingleton<INavigator, ShellNavigator>();
+            builder.Services.AddSingleton<IFeedback, Feedback>();
 
             // Pages and their view models. Shell builds pages through DI, so constructor injection works.
             builder.Services.AddTransient<HomePage>().AddTransient<HomeViewModel>();
+            builder.Services.AddTransient<CategoriesPage>().AddTransient<CategoriesViewModel>();
+            builder.Services.AddTransient<SearchResultsPage>().AddTransient<SearchViewModel>();
+            builder.Services.AddTransient<ProductPage>().AddTransient<ProductViewModel>();
 
 #if DEBUG
             builder.Logging.AddDebug();
