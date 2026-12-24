@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!--
+    Shopper navigation: the bottom bar from docs/design/Main.dc.html.
+    Vendor (Home, Orders, Products, Payouts, More) and admin (Home, Approvals, Orders, People, More)
+    get their own shells when those roles are built; "Switch to shopping" swaps back to this one.
+-->
+<Shell x:Class="Parcelo.AppShell"
+       xmlns:shopper="clr-namespace:Parcelo.Features.Shopper"
+       Title="Parcelo">
+
+    <TabBar>
+        <ShellContent Title="Home" Icon="tab_home.png" Route="home"
+                      ContentTemplate="{DataTemplate shopper:HomePage}" />
+        <ShellContent Title="Categories" Icon="tab_categories.png" Route="categories"
+                      ContentTemplate="{DataTemplate shopper:CategoriesPage}" />
+        <ShellContent Title="Cart" Icon="tab_cart.png" Route="cart"
+                      ContentTemplate="{DataTemplate shopper:CartPage}" />
+        <ShellContent Title="Orders" Icon="tab_orders.png" Route="orders"
+                      ContentTemplate="{DataTemplate shopper:OrdersPage}" />
+        <ShellContent Title="Account" Icon="tab_account.png" Route="account"
+                      ContentTemplate="{DataTemplate shopper:AccountPage}" />
+    </TabBar>
+
+</Shell>

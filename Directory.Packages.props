@@ -1,0 +1,12 @@
+<Project>
+  <!-- Every NuGet version lives here. Projects reference packages without a Version. -->
+  <ItemGroup>
+    <!-- App -->
+    <PackageVersion Include="Microsoft.Maui.Controls" Version="11.0.20" />
+    <PackageVersion Include="CommunityToolkit.Maui" Version="18.0.0" />
+    <PackageVersion Include="Microsoft.Extensions.Logging.Debug" Version="11.0.0" />
+    <PackageVersion Include="Supabase" Version="8.19.0" />
+    <!-- Core -->
+    <PackageVersion Include="CommunityToolkit.Mvvm" Version="8.4.2" />
+  </ItemGroup>
+</Project>

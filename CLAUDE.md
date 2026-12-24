@@ -46,23 +46,51 @@ default, editable per country. Vendors deliver and enter a tracking number. Payo
 No cash on delivery at launch. Legal review not done yet. Brand not decided: keep name, logo and colours
 swappable.
 
-## Current state of the code
+## Stack and code (details in `docs/architecture.md`)
 
-- The repo holds the stock .NET MAUI App starter (XAML, `Parcelo.csproj` at the root, `net11.0`, single
-  project). Nothing from the spec is built yet.
-- **The tech stack is not decided** beyond .NET MAUI. A stack proposed on 23 December was dropped. Before
-  adding a backend, database, UI approach (XAML or Blazor Hybrid), payment provider, NuGet package or any
-  other service, ask Hamza and record the answer in `docs/decisions.md`.
+- **Everything is .NET MAUI** (decided 24 December 2026): native XAML UI, Shell navigation,
+  CommunityToolkit.Mvvm and CommunityToolkit.Maui. The 23 December stack (Blazor Hybrid,
+  Blazor admin site, ASP.NET Core, Aspire…) is dropped: don't reintroduce it. One app for all three roles;
+  the admin desktop console is the same app on Windows/macOS.
+- `src/Parcelo.App` is the MAUI head (namespace `Parcelo`): `Features/<Role>/<Name>Page.xaml`, Shell in
+  `AppShell.xaml`, tokens and styles in `Resources/Styles/`, fonts and icons in `Resources/`.
+- `src/Parcelo.Core` is plain `net11.0` (namespace `Parcelo.Core`): models, view models, service
+  interfaces. No MAUI types here.
+- Built so far: the design system as MAUI resources, the shopper bottom bar with stub pages, the
+  view-model pattern on Home, `Money`, and the database schema (not applied yet). No screen is built yet.
+- **Server: Supabase** (project "Parcelo"), used straight from the app with the `Supabase` C# client. No API
+  of our own. Get the client only from `Backend/SupabaseClientProvider`. URL and publishable key live in
+  `Resources/Raw/supabase.json`; the secret (service_role) key never goes in the app or the repo. Every
+  table gets row-level security. Server logic (payments, payouts, commission, stock holds, messages) goes
+  in Supabase Edge Functions under `supabase/`. View models depend on interfaces in Core, implemented in App.
+- Schema: `supabase/migrations/`, explained in `docs/database.md`. Add a new migration file; never edit
+  one that's applied. Hamza applies them (SQL Editor or `npx supabase db push`). Revoke writes and grant
+  back per column, as the existing files do.
+- Ask Hamza before adding another outside service (payment, email, SMS, push provider). New NuGet packages
+  go in `Directory.Packages.props`; mention each one you add.
 
-## Commands
+### Conventions that bite
+
+- Every page and `DataTemplate` sets `x:DataType` (compiled bindings; XC0022/XC0025 are build errors).
+- Use the styles and tokens; no inline hex colours. Use `AppThemeBinding` for dark mode.
+- Resource keys must be unique across `Colors.xaml` and `Styles.xaml`. A style named like a colour makes
+  `{StaticResource}` resolve to itself: stack overflow at start-up, and the build doesn't catch it.
+- `Padding`/`Margin` take a Thickness: write literals (`Padding="16"`), not the `x:Double` spacing tokens.
+- Money is `Parcelo.Core.Models.Money` (amount + ISO currency), never a bare decimal or a hard-coded `$`.
+- Register each page and its view model in `MauiProgram.cs`; inject the view model in the page constructor.
+
+## Building: Android only, build only
 
 ```
-dotnet build Parcelo.csproj -f net11.0-windows10.0.19041.0   # quickest check on this Windows machine
-dotnet build Parcelo.csproj -f net11.0-android               # Android
-dotnet build -t:Run -f net11.0-windows10.0.19041.0           # run on Windows
+dotnet build src/Parcelo.App -f net11.0-android
 ```
 
-iOS and Mac Catalyst need a paired Mac. SDKs: .NET 11.0.100/11.0.101 with the MAUI workloads.
+- Hamza tests by hand. **No automated tests**: don't add test projects or test packages.
+- **Only build for Android, and only build.** Don't deploy, install or run the app (no `-t:Run`, no
+  `adb install`, no emulator), and don't build the iOS, Mac Catalyst or Windows targets unless asked.
+- XAML resource mistakes (a missing key, a style that refers to itself) compile fine and only fail when
+  the app starts, so check new resource keys by eye.
+- SDK pinned in `global.json` (11.0.100, roll forward), with the MAUI workloads.
 
 ## Working here
 

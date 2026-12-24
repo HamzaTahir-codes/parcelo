@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- S8 home feed. Design: docs/design/Main.dc.html -->
+<ContentPage x:Class="Parcelo.Features.Shopper.HomePage"
+             xmlns:vm="clr-namespace:Parcelo.Core.ViewModels.Shopper;assembly=Parcelo.Core"
+             x:DataType="vm:HomeViewModel"
+             Title="{Binding Title}">
+    <VerticalStackLayout Padding="16" Spacing="{StaticResource Space2}">
+        <Label Text="{Binding Title}" Style="{StaticResource Heading1}" />
+        <Label Text="Not built yet." Style="{StaticResource MutedLabel}" />
+        <Border Style="{StaticResource StatusDeal}">
+            <Label Text="25% off" Style="{StaticResource StatusText}" TextColor="{StaticResource Ink}" />
+        </Border>
+    </VerticalStackLayout>
+</ContentPage>

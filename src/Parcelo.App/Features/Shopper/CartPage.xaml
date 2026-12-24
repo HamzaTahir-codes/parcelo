@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- S30-S32. Design: docs/design/Cart.dc.html -->
+<ContentPage x:Class="Parcelo.Features.Shopper.CartPage"
+             Title="Cart">
+    <VerticalStackLayout Padding="16" Spacing="{StaticResource Space2}">
+        <Label Text="Cart" Style="{StaticResource Heading1}" />
+        <Label Text="Not built yet." Style="{StaticResource MutedLabel}" />
+    </VerticalStackLayout>
+</ContentPage>
