@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- S40, S17. Design: docs/design/Orders.dc.html -->
+<ContentPage x:Class="Parcelo.Features.Shopper.OrdersPage"
+             Title="Orders">
+    <VerticalStackLayout Padding="16" Spacing="{StaticResource Space2}">
+        <Label Text="Orders" Style="{StaticResource Heading1}" />
+        <Label Text="Not built yet." Style="{StaticResource MutedLabel}" />
+    </VerticalStackLayout>
+</ContentPage>

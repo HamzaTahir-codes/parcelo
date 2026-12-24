@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- S49. Design: docs/design/Account.dc.html -->
+<ContentPage x:Class="Parcelo.Features.Shopper.AccountPage"
+             Title="Account">
+    <VerticalStackLayout Padding="16" Spacing="{StaticResource Space2}">
+        <Label Text="Account" Style="{StaticResource Heading1}" />
+        <Label Text="Not built yet." Style="{StaticResource MutedLabel}" />
+    </VerticalStackLayout>
+</ContentPage>

@@ -1,3 +1,6 @@
 <Solution>
-  <Project Path="Parcelo.csproj" />
+  <Folder Name="/src/">
+    <Project Path="src/Parcelo.App/Parcelo.App.csproj" />
+    <Project Path="src/Parcelo.Core/Parcelo.Core.csproj" />
+  </Folder>
 </Solution>

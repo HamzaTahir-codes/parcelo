@@ -14,9 +14,17 @@ still sit as suggestions waiting to be accepted.
 | Cash on delivery? | Probably not. | Leave COD out of launch. S37 lists it; treat it as later. |
 | Legal review done? | No, still to do. | Seller verification, returns and privacy rules for each launch country are unconfirmed. Flag anything legal as provisional. |
 
+## Stack
+
+- 24 December 2026: the app is built completely in .NET MAUI with native XAML (see `architecture.md`).
+  The stack proposed on 23 December is dropped.
+
+- 24 December 2026: the server side is **Supabase** (project "Parcelo", Free plan), used directly from the
+  app. No ASP.NET Core API. Server logic goes in Supabase Edge Functions.
+- No automated tests; Hamza tests by hand. Claude only builds, for Android only, and never deploys.
+
 ## Still open
 
-- Tech stack beyond the .NET MAUI app. The stack chosen on 23 December was dropped on 24 December; ask before
-  adding a backend, database, payment provider or other service.
+- Payment provider, email, SMS and push providers (they run from Supabase Edge Functions).
 - Which European countries, and so which languages, currencies and payment methods.
 - Real brand.
