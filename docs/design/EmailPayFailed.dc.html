@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Payment failed email</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&amp;family=Hanken+Grotesk:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#0A5C45}a:hover{color:#063D2E}
+</style>
+</helmet>
+<div style="width: 600px; height: 562px; box-sizing: border-box; background: #F2F5F3; color: #10201A; font-family: 'Hanken Grotesk', sans-serif; font-size: 15px; line-height: 1.4; display: flex; flex-direction: column"><div style="background: #FFFFFF; padding: 14px 28px; border-bottom: 1px solid #DCE3DF; display: flex; flex-direction: column"><span style="font-size: 13px; font-weight: 400; color: #51625B; ">Subject</span><span style="font-size: 16px; font-weight: 600; color: #10201A; ">Your payment didn’t go through</span></div><div style="padding: 28px"><div style="background: #FFFFFF; border-radius: 16px; overflow: hidden; display: flex; flex-direction: column"><div style="background: #0A5C45; padding: 18px 28px"><span style="font: 700 24px/1 'Bricolage Grotesque', sans-serif; color: #FFFFFF; letter-spacing: -0.5px">parcelo</span></div><div style="padding: 28px; display: flex; flex-direction: column; gap: 18px; font-size: 16px"><h1 style="margin: 0; font: 700 28px/1.2 'Bricolage Grotesque', sans-serif; color: #10201A; letter-spacing: -0.2px; text-wrap: balance; ">We couldn’t take your payment</h1><p style="margin: 0; font-size: 16px; color: #10201A; text-wrap: pretty; ">Your bank declined Visa ending 6411, so you haven’t been charged. We’re holding your items until 9:27 am.</p><div style="display: flex; gap: 12px; align-items: center; justify-content: space-between; "><span style="font-size: 17px; font-weight: 700; color: #10201A; ">Total</span><span style="font-size: 17px; font-weight: 700; color: #10201A; text-align: right">$188.36</span></div><span style="font-size: 14px; font-weight: 400; color: #51625B; ">Approving the payment in your bank’s app usually fixes this. You can also pay another way.</span><a href="PaymentFailed.dc.html" style="background: #0A5C45; color: #FFFFFF; text-decoration: none; font-weight: 600; font-size: 16px; padding: 14px 24px; border-radius: 12px; align-self: flex-start">Pay another way</a></div></div><p style="margin: 18px 28px 0; font-size: 13px; color: #51625B">You’re getting this because you have an order with Parcelo.<br>Parcelo, [YOUR COMPANY ADDRESS]. Questions? Open Help in the app.</p></div></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":600,"height":562}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

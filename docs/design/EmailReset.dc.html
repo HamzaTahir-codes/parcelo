@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Password reset email</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&amp;family=Hanken+Grotesk:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#0A5C45}a:hover{color:#063D2E}
+</style>
+</helmet>
+<div style="width: 600px; height: 520px; box-sizing: border-box; background: #F2F5F3; color: #10201A; font-family: 'Hanken Grotesk', sans-serif; font-size: 15px; line-height: 1.4; display: flex; flex-direction: column"><div style="background: #FFFFFF; padding: 14px 28px; border-bottom: 1px solid #DCE3DF; display: flex; flex-direction: column"><span style="font-size: 13px; font-weight: 400; color: #51625B; ">Subject</span><span style="font-size: 16px; font-weight: 600; color: #10201A; ">Reset your password</span></div><div style="padding: 28px"><div style="background: #FFFFFF; border-radius: 16px; overflow: hidden; display: flex; flex-direction: column"><div style="background: #0A5C45; padding: 18px 28px"><span style="font: 700 24px/1 'Bricolage Grotesque', sans-serif; color: #FFFFFF; letter-spacing: -0.5px">parcelo</span></div><div style="padding: 28px; display: flex; flex-direction: column; gap: 18px; font-size: 16px"><h1 style="margin: 0; font: 700 28px/1.2 'Bricolage Grotesque', sans-serif; color: #10201A; letter-spacing: -0.2px; text-wrap: balance; ">Choose a new password</h1><p style="margin: 0; font-size: 16px; color: #10201A; text-wrap: pretty; ">We got a request to reset the password for maya@example.com. If it was you, choose a new one below.</p><span style="font-size: 14px; font-weight: 400; color: #51625B; ">The link works once and expires in 30 minutes. Didn’t ask for this? Your password hasn’t changed.</span><a href="SignIn.dc.html" style="background: #0A5C45; color: #FFFFFF; text-decoration: none; font-weight: 600; font-size: 16px; padding: 14px 24px; border-radius: 12px; align-self: flex-start">Choose a new password</a></div></div><p style="margin: 18px 28px 0; font-size: 13px; color: #51625B">This is a security message about your Parcelo account.<br>Parcelo, [YOUR COMPANY ADDRESS]. Questions? Open Help in the app.</p></div></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":600,"height":520}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

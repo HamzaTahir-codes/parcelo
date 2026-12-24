@@ -1,0 +1,1576 @@
+{
+  "v": 3,
+  "attachments": {},
+  "boards": {
+    "Account.dc.html": {
+      "h": 1041,
+      "is_interactive": true,
+      "page": "shopper",
+      "title": "Account",
+      "w": 390,
+      "x": 0,
+      "y": 9374
+    },
+    "AddressForm.dc.html": {
+      "h": 1084,
+      "is_interactive": true,
+      "page": "shopper",
+      "title": "Address",
+      "w": 390,
+      "x": 1410,
+      "y": 6015
+    },
+    "Addresses.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "shopper",
+      "title": "Addresses",
+      "w": 390,
+      "x": 940,
+      "y": 9374
+    },
+    "AdminCampaign.dc.html": {
+      "h": 1010,
+      "is_interactive": true,
+      "page": "admin",
+      "title": "Campaign",
+      "w": 390,
+      "x": 2350,
+      "y": 1820
+    },
+    "AdminCategories.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "admin",
+      "title": "Category setup",
+      "w": 390,
+      "x": 1410,
+      "y": 1820
+    },
+    "AdminCommission.dc.html": {
+      "h": 991,
+      "is_interactive": true,
+      "page": "admin",
+      "title": "Commission",
+      "w": 390,
+      "x": 0,
+      "y": 3270
+    },
+    "AdminContent.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "admin",
+      "title": "Home content",
+      "w": 390,
+      "x": 1880,
+      "y": 1820
+    },
+    "AdminDecision.dc.html": {
+      "h": 996,
+      "is_interactive": true,
+      "page": "admin",
+      "title": "Vendor decision",
+      "w": 390,
+      "x": 1410,
+      "y": 0
+    },
+    "AdminDispute.dc.html": {
+      "h": 1121,
+      "is_interactive": true,
+      "page": "admin",
+      "title": "Dispute",
+      "w": 390,
+      "x": 2820,
+      "y": 0
+    },
+    "AdminEmailEditor.dc.html": {
+      "h": 1035,
+      "is_interactive": true,
+      "page": "admin",
+      "title": "Edit email",
+      "w": 390,
+      "x": 1880,
+      "y": 3270
+    },
+    "AdminEmails.dc.html": {
+      "h": 895,
+      "is_interactive": true,
+      "page": "admin",
+      "title": "Email templates",
+      "w": 390,
+      "x": 1410,
+      "y": 3270
+    },
+    "AdminHome.dc.html": {
+      "h": 1085,
+      "is_interactive": true,
+      "page": "admin",
+      "title": "Admin home",
+      "w": 390,
+      "x": 0,
+      "y": 0
+    },
+    "AdminOrders.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "admin",
+      "title": "All orders",
+      "w": 390,
+      "x": 0,
+      "y": 1820
+    },
+    "AdminPayouts.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "admin",
+      "title": "Payout run",
+      "w": 390,
+      "x": 470,
+      "y": 3270
+    },
+    "AdminPeople.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "admin",
+      "title": "People",
+      "w": 390,
+      "x": 470,
+      "y": 1820
+    },
+    "AdminProducts.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "admin",
+      "title": "Product review",
+      "w": 390,
+      "x": 1880,
+      "y": 0
+    },
+    "AdminQueue.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "admin",
+      "title": "Approvals",
+      "w": 390,
+      "x": 470,
+      "y": 0
+    },
+    "AdminReports.dc.html": {
+      "h": 994,
+      "is_interactive": true,
+      "page": "admin",
+      "title": "Reports",
+      "w": 390,
+      "x": 940,
+      "y": 3270
+    },
+    "AdminReviews.dc.html": {
+      "h": 851,
+      "is_interactive": true,
+      "page": "admin",
+      "title": "Review moderation",
+      "w": 390,
+      "x": 2350,
+      "y": 0
+    },
+    "AdminRoles.dc.html": {
+      "h": 865,
+      "is_interactive": true,
+      "page": "admin",
+      "title": "Roles and log",
+      "w": 390,
+      "x": 2350,
+      "y": 3270
+    },
+    "AdminSettings.dc.html": {
+      "h": 1174,
+      "is_interactive": true,
+      "page": "admin",
+      "title": "Platform settings",
+      "w": 390,
+      "x": 2820,
+      "y": 3270
+    },
+    "AdminUser.dc.html": {
+      "h": 891,
+      "is_interactive": true,
+      "page": "admin",
+      "title": "User",
+      "w": 390,
+      "x": 940,
+      "y": 1820
+    },
+    "AdminVendorReview.dc.html": {
+      "h": 1380,
+      "is_interactive": true,
+      "page": "admin",
+      "title": "Vendor review",
+      "w": 390,
+      "x": 940,
+      "y": 0
+    },
+    "ApplyBusiness.dc.html": {
+      "h": 1148,
+      "is_interactive": true,
+      "page": "vendor",
+      "title": "Apply 1: Business",
+      "w": 390,
+      "x": 470,
+      "y": 0
+    },
+    "ApplyDocuments.dc.html": {
+      "h": 895,
+      "is_interactive": true,
+      "page": "vendor",
+      "title": "Apply 2: Documents",
+      "w": 390,
+      "x": 940,
+      "y": 0
+    },
+    "ApplyPayouts.dc.html": {
+      "h": 995,
+      "is_interactive": true,
+      "page": "vendor",
+      "title": "Apply 3: Payouts",
+      "w": 390,
+      "x": 1410,
+      "y": 0
+    },
+    "ApplyStore.dc.html": {
+      "h": 1181,
+      "is_interactive": true,
+      "page": "vendor",
+      "title": "Apply 4: Store",
+      "w": 390,
+      "x": 1880,
+      "y": 0
+    },
+    "BulkImport.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "vendor",
+      "title": "Bulk import",
+      "w": 390,
+      "x": 2820,
+      "y": 1621
+    },
+    "CameraSearch.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "shopper",
+      "title": "Camera search",
+      "w": 390,
+      "x": 2350,
+      "y": 1284
+    },
+    "Cart.dc.html": {
+      "h": 1431,
+      "is_interactive": true,
+      "page": "shopper",
+      "title": "Cart",
+      "w": 390,
+      "x": 0,
+      "y": 6015
+    },
+    "CartEmpty.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "states",
+      "title": "Empty cart",
+      "w": 390,
+      "x": 940,
+      "y": 0
+    },
+    "Categories.dc.html": {
+      "h": 855,
+      "is_interactive": true,
+      "page": "shopper",
+      "title": "Categories",
+      "w": 390,
+      "x": 470,
+      "y": 1284
+    },
+    "ChatSeller.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "shopper",
+      "title": "Chat",
+      "w": 390,
+      "x": 2820,
+      "y": 7886
+    },
+    "Checkout.dc.html": {
+      "h": 1158,
+      "is_interactive": true,
+      "page": "shopper",
+      "title": "Checkout",
+      "w": 390,
+      "x": 940,
+      "y": 6015
+    },
+    "Compare.dc.html": {
+      "h": 874,
+      "is_interactive": true,
+      "page": "shopper",
+      "title": "Compare",
+      "w": 390,
+      "x": 1880,
+      "y": 3275
+    },
+    "Coupons.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "shopper",
+      "title": "Coupons",
+      "w": 390,
+      "x": 470,
+      "y": 6015
+    },
+    "Deals.dc.html": {
+      "h": 1305,
+      "is_interactive": true,
+      "page": "shopper",
+      "title": "Deals",
+      "w": 390,
+      "x": 2820,
+      "y": 1284
+    },
+    "DeliverySlot.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "shopper",
+      "title": "Delivery options",
+      "w": 390,
+      "x": 1880,
+      "y": 6015
+    },
+    "DeskOverview.dc.html": {
+      "expand": "fill",
+      "h": 761,
+      "is_interactive": true,
+      "page": "admin",
+      "title": "Desktop overview",
+      "w": 1280,
+      "x": 0,
+      "y": 4884
+    },
+    "DeskVendorReview.dc.html": {
+      "expand": "fill",
+      "h": 937,
+      "is_interactive": true,
+      "page": "admin",
+      "title": "Desktop vendor review",
+      "w": 1280,
+      "x": 1360,
+      "y": 4884
+    },
+    "EmailAdmin.dc.html": {
+      "h": 595,
+      "is_interactive": true,
+      "page": "messages",
+      "title": "Admin summary email",
+      "w": 600,
+      "x": 4080,
+      "y": 1481
+    },
+    "EmailCart.dc.html": {
+      "h": 665,
+      "is_interactive": true,
+      "page": "messages",
+      "title": "Cart reminder email",
+      "w": 600,
+      "x": 4080,
+      "y": 0
+    },
+    "EmailDelivered.dc.html": {
+      "h": 647,
+      "is_interactive": true,
+      "page": "messages",
+      "title": "Delivered email",
+      "w": 600,
+      "x": 2720,
+      "y": 0
+    },
+    "EmailDispute.dc.html": {
+      "h": 568,
+      "is_interactive": true,
+      "page": "messages",
+      "title": "Dispute email",
+      "w": 600,
+      "x": 5440,
+      "y": 1481
+    },
+    "EmailDrop.dc.html": {
+      "h": 520,
+      "is_interactive": true,
+      "page": "messages",
+      "title": "Price drop email",
+      "w": 600,
+      "x": 4760,
+      "y": 0
+    },
+    "EmailLate.dc.html": {
+      "h": 650,
+      "is_interactive": true,
+      "page": "messages",
+      "title": "Late shipping email",
+      "w": 600,
+      "x": 4760,
+      "y": 1481
+    },
+    "EmailOrder.dc.html": {
+      "h": 1041,
+      "is_interactive": true,
+      "page": "messages",
+      "title": "Order confirmed email",
+      "w": 600,
+      "x": 1360,
+      "y": 0
+    },
+    "EmailPayFailed.dc.html": {
+      "h": 562,
+      "is_interactive": true,
+      "page": "messages",
+      "title": "Payment failed email",
+      "w": 600,
+      "x": 6120,
+      "y": 0
+    },
+    "EmailPayout.dc.html": {
+      "h": 719,
+      "is_interactive": true,
+      "page": "messages",
+      "title": "Payout email",
+      "w": 600,
+      "x": 3400,
+      "y": 1481
+    },
+    "EmailRefund.dc.html": {
+      "h": 583,
+      "is_interactive": true,
+      "page": "messages",
+      "title": "Refund email",
+      "w": 600,
+      "x": 3400,
+      "y": 0
+    },
+    "EmailReset.dc.html": {
+      "h": 520,
+      "is_interactive": true,
+      "page": "messages",
+      "title": "Password reset email",
+      "w": 600,
+      "x": 680,
+      "y": 0
+    },
+    "EmailShipped.dc.html": {
+      "h": 665,
+      "is_interactive": true,
+      "page": "messages",
+      "title": "Order shipped email",
+      "w": 600,
+      "x": 2040,
+      "y": 0
+    },
+    "EmailSignIn.dc.html": {
+      "h": 615,
+      "is_interactive": true,
+      "page": "messages",
+      "title": "New sign-in email",
+      "w": 600,
+      "x": 5440,
+      "y": 0
+    },
+    "EmailVendorApproved.dc.html": {
+      "h": 586,
+      "is_interactive": true,
+      "page": "messages",
+      "title": "Vendor approved email",
+      "w": 600,
+      "x": 1360,
+      "y": 1481
+    },
+    "EmailVendorChanges.dc.html": {
+      "h": 621,
+      "is_interactive": true,
+      "page": "messages",
+      "title": "Changes requested email",
+      "w": 600,
+      "x": 680,
+      "y": 1481
+    },
+    "EmailVendorOrder.dc.html": {
+      "h": 637,
+      "is_interactive": true,
+      "page": "messages",
+      "title": "New order email",
+      "w": 600,
+      "x": 2720,
+      "y": 1481
+    },
+    "EmailVendorReceived.dc.html": {
+      "h": 604,
+      "is_interactive": true,
+      "page": "messages",
+      "title": "Application received email",
+      "w": 600,
+      "x": 0,
+      "y": 1481
+    },
+    "EmailVendorRejected.dc.html": {
+      "h": 604,
+      "is_interactive": true,
+      "page": "messages",
+      "title": "Application rejected email",
+      "w": 600,
+      "x": 2040,
+      "y": 1481
+    },
+    "EmailVerify.dc.html": {
+      "h": 520,
+      "is_interactive": true,
+      "page": "messages",
+      "title": "Verify email",
+      "w": 600,
+      "x": 0,
+      "y": 0
+    },
+    "Filters.dc.html": {
+      "h": 1114,
+      "is_interactive": true,
+      "page": "shopper",
+      "title": "Filters",
+      "w": 390,
+      "x": 1880,
+      "y": 1284
+    },
+    "Help.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "shopper",
+      "title": "Help",
+      "w": 390,
+      "x": 3290,
+      "y": 7886
+    },
+    "HomeArabic.dc.html": {
+      "h": 1512,
+      "is_interactive": true,
+      "page": "states",
+      "title": "Home, Arabic",
+      "w": 390,
+      "x": 1880,
+      "y": 1685
+    },
+    "HomeDark.dc.html": {
+      "h": 1551,
+      "is_interactive": true,
+      "page": "states",
+      "title": "Home, dark",
+      "w": 390,
+      "x": 0,
+      "y": 1685
+    },
+    "HomeLargeText.dc.html": {
+      "h": 1012,
+      "is_interactive": true,
+      "page": "states",
+      "title": "Home, large text",
+      "w": 390,
+      "x": 1410,
+      "y": 1685
+    },
+    "HomeLoading.dc.html": {
+      "h": 1090,
+      "is_interactive": true,
+      "page": "states",
+      "title": "Home, loading",
+      "w": 390,
+      "x": 0,
+      "y": 0
+    },
+    "HomeTablet.dc.html": {
+      "h": 1105,
+      "is_interactive": true,
+      "page": "states",
+      "title": "Home, tablet",
+      "w": 1112,
+      "x": 0,
+      "y": 4425
+    },
+    "Interests.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "shopper",
+      "title": "Interests",
+      "w": 390,
+      "x": 1410,
+      "y": 0
+    },
+    "Inventory.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "vendor",
+      "title": "Inventory",
+      "w": 390,
+      "x": 3290,
+      "y": 1621
+    },
+    "JourneyOrder.dc.html": {
+      "h": 687,
+      "is_interactive": true,
+      "page": "style",
+      "title": "From order to delivery, return and refund",
+      "w": 1280,
+      "x": 1360,
+      "y": 2829
+    },
+    "JourneyVendor.dc.html": {
+      "h": 687,
+      "is_interactive": true,
+      "page": "style",
+      "title": "From application to first sale",
+      "w": 1280,
+      "x": 0,
+      "y": 2829
+    },
+    "Main.dc.html": {
+      "h": 1551,
+      "is_interactive": true,
+      "page": "shopper",
+      "title": "Home",
+      "w": 390,
+      "x": 0,
+      "y": 1284
+    },
+    "Maintenance.dc.html": {
+      "h": 844,
+      "page": "states",
+      "title": "Maintenance",
+      "w": 390,
+      "x": 3290,
+      "y": 0
+    },
+    "NoResults.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "states",
+      "title": "No results",
+      "w": 390,
+      "x": 1410,
+      "y": 0
+    },
+    "NotificationPrefs.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "shopper",
+      "title": "Message preferences",
+      "w": 390,
+      "x": 2820,
+      "y": 9374
+    },
+    "Notifications.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "shopper",
+      "title": "Notifications",
+      "w": 390,
+      "x": 2350,
+      "y": 9374
+    },
+    "Offline.dc.html": {
+      "h": 1235,
+      "is_interactive": true,
+      "page": "states",
+      "title": "Offline",
+      "w": 390,
+      "x": 470,
+      "y": 0
+    },
+    "OrderDetail.dc.html": {
+      "h": 956,
+      "is_interactive": true,
+      "page": "shopper",
+      "title": "Order detail",
+      "w": 390,
+      "x": 470,
+      "y": 7886
+    },
+    "OrderPlaced.dc.html": {
+      "h": 891,
+      "is_interactive": true,
+      "page": "shopper",
+      "title": "Order placed",
+      "w": 390,
+      "x": 3290,
+      "y": 6015
+    },
+    "Orders.dc.html": {
+      "h": 1047,
+      "is_interactive": true,
+      "page": "shopper",
+      "title": "Orders",
+      "w": 390,
+      "x": 0,
+      "y": 7886
+    },
+    "OrdersDark.dc.html": {
+      "h": 1047,
+      "is_interactive": true,
+      "page": "states",
+      "title": "Orders, dark",
+      "w": 390,
+      "x": 940,
+      "y": 1685
+    },
+    "OutOfStock.dc.html": {
+      "h": 1245,
+      "is_interactive": true,
+      "page": "states",
+      "title": "Out of stock",
+      "w": 390,
+      "x": 2350,
+      "y": 0
+    },
+    "PaymentFailed.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "shopper",
+      "title": "Payment failed",
+      "w": 390,
+      "x": 2820,
+      "y": 6015
+    },
+    "PaymentMethods.dc.html": {
+      "h": 980,
+      "is_interactive": true,
+      "page": "shopper",
+      "title": "Payment",
+      "w": 390,
+      "x": 2350,
+      "y": 6015
+    },
+    "Privacy.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "shopper",
+      "title": "Privacy",
+      "w": 390,
+      "x": 4230,
+      "y": 9374
+    },
+    "Product.dc.html": {
+      "h": 2300,
+      "is_interactive": true,
+      "page": "shopper",
+      "title": "Product",
+      "w": 390,
+      "x": 0,
+      "y": 3275
+    },
+    "ProductAdd.dc.html": {
+      "h": 1479,
+      "is_interactive": true,
+      "page": "vendor",
+      "title": "Add product",
+      "w": 390,
+      "x": 1880,
+      "y": 1621
+    },
+    "ProductDark.dc.html": {
+      "h": 2300,
+      "is_interactive": true,
+      "page": "states",
+      "title": "Product, dark",
+      "w": 390,
+      "x": 470,
+      "y": 1685
+    },
+    "ProductReviews.dc.html": {
+      "h": 992,
+      "is_interactive": true,
+      "page": "shopper",
+      "title": "Reviews",
+      "w": 390,
+      "x": 470,
+      "y": 3275
+    },
+    "ProductTablet.dc.html": {
+      "h": 834,
+      "is_interactive": true,
+      "page": "states",
+      "title": "Product, tablet",
+      "w": 1112,
+      "x": 1192,
+      "y": 4425
+    },
+    "ProductVariants.dc.html": {
+      "h": 859,
+      "is_interactive": true,
+      "page": "vendor",
+      "title": "Variants",
+      "w": 390,
+      "x": 2350,
+      "y": 1621
+    },
+    "ProfileEdit.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "shopper",
+      "title": "Profile",
+      "w": 390,
+      "x": 470,
+      "y": 9374
+    },
+    "PromoCreate.dc.html": {
+      "h": 1027,
+      "is_interactive": true,
+      "page": "vendor",
+      "title": "Create coupon",
+      "w": 390,
+      "x": 470,
+      "y": 3540
+    },
+    "PushShopper.dc.html": {
+      "h": 844,
+      "page": "messages",
+      "title": "Shopper push",
+      "w": 390,
+      "x": 0,
+      "y": 2640
+    },
+    "PushVendor.dc.html": {
+      "h": 844,
+      "page": "messages",
+      "title": "Vendor push",
+      "w": 390,
+      "x": 470,
+      "y": 2640
+    },
+    "Questions.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "shopper",
+      "title": "Questions",
+      "w": 390,
+      "x": 940,
+      "y": 3275
+    },
+    "RefundStatus.dc.html": {
+      "h": 935,
+      "is_interactive": true,
+      "page": "shopper",
+      "title": "Refund status",
+      "w": 390,
+      "x": 1880,
+      "y": 7886
+    },
+    "ReturnRequest.dc.html": {
+      "h": 1048,
+      "is_interactive": true,
+      "page": "shopper",
+      "title": "Return request",
+      "w": 390,
+      "x": 1410,
+      "y": 7886
+    },
+    "Rewards.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "shopper",
+      "title": "Rewards",
+      "w": 390,
+      "x": 1880,
+      "y": 9374
+    },
+    "SearchResults.dc.html": {
+      "h": 1054,
+      "is_interactive": true,
+      "page": "shopper",
+      "title": "Search results",
+      "w": 390,
+      "x": 1410,
+      "y": 1284
+    },
+    "SearchSuggest.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "shopper",
+      "title": "Search suggestions",
+      "w": 390,
+      "x": 940,
+      "y": 1284
+    },
+    "Security.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "shopper",
+      "title": "Security",
+      "w": 390,
+      "x": 3760,
+      "y": 9374
+    },
+    "SellIntro.dc.html": {
+      "h": 1177,
+      "is_interactive": true,
+      "page": "vendor",
+      "title": "Sell with us",
+      "w": 390,
+      "x": 0,
+      "y": 0
+    },
+    "ServerError.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "states",
+      "title": "Something went wrong",
+      "w": 390,
+      "x": 1880,
+      "y": 0
+    },
+    "Settings.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "shopper",
+      "title": "Settings",
+      "w": 390,
+      "x": 3290,
+      "y": 9374
+    },
+    "SignIn.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "shopper",
+      "title": "Sign in",
+      "w": 390,
+      "x": 470,
+      "y": 0
+    },
+    "SizeGuide.dc.html": {
+      "h": 865,
+      "is_interactive": true,
+      "page": "shopper",
+      "title": "Size guide",
+      "w": 390,
+      "x": 1410,
+      "y": 3275
+    },
+    "SmsExamples.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "messages",
+      "title": "Text messages",
+      "w": 390,
+      "x": 940,
+      "y": 2640
+    },
+    "Store.dc.html": {
+      "h": 1258,
+      "is_interactive": true,
+      "page": "shopper",
+      "title": "Store",
+      "w": 390,
+      "x": 2350,
+      "y": 3275
+    },
+    "StyleGuide.dc.html": {
+      "h": 2389,
+      "is_interactive": true,
+      "page": "style",
+      "title": "Style guide",
+      "w": 1280,
+      "x": 0,
+      "y": 0
+    },
+    "Subscriptions.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "shopper",
+      "title": "Repeat deliveries",
+      "w": 390,
+      "x": 4700,
+      "y": 9374
+    },
+    "SupportTicket.dc.html": {
+      "h": 845,
+      "is_interactive": true,
+      "page": "shopper",
+      "title": "Support case",
+      "w": 390,
+      "x": 3760,
+      "y": 7886
+    },
+    "Tracking.dc.html": {
+      "h": 988,
+      "is_interactive": true,
+      "page": "shopper",
+      "title": "Tracking",
+      "w": 390,
+      "x": 940,
+      "y": 7886
+    },
+    "UpdateNeeded.dc.html": {
+      "h": 844,
+      "page": "states",
+      "title": "Update needed",
+      "w": 390,
+      "x": 2820,
+      "y": 0
+    },
+    "VendorChanges.dc.html": {
+      "h": 913,
+      "is_interactive": true,
+      "page": "vendor",
+      "title": "Changes requested",
+      "w": 390,
+      "x": 2820,
+      "y": 0
+    },
+    "VendorHealth.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "vendor",
+      "title": "Store health",
+      "w": 390,
+      "x": 2350,
+      "y": 3540
+    },
+    "VendorHome.dc.html": {
+      "h": 1188,
+      "is_interactive": true,
+      "page": "vendor",
+      "title": "Vendor home",
+      "w": 390,
+      "x": 0,
+      "y": 1621
+    },
+    "VendorInReview.dc.html": {
+      "h": 908,
+      "is_interactive": true,
+      "page": "vendor",
+      "title": "Application in review",
+      "w": 390,
+      "x": 2350,
+      "y": 0
+    },
+    "VendorInsights.dc.html": {
+      "h": 1117,
+      "is_interactive": true,
+      "page": "vendor",
+      "title": "Insights",
+      "w": 390,
+      "x": 1410,
+      "y": 3540
+    },
+    "VendorOrder.dc.html": {
+      "h": 1046,
+      "is_interactive": true,
+      "page": "vendor",
+      "title": "Fulfil order",
+      "w": 390,
+      "x": 940,
+      "y": 1621
+    },
+    "VendorOrders.dc.html": {
+      "h": 847,
+      "is_interactive": true,
+      "page": "vendor",
+      "title": "Vendor orders",
+      "w": 390,
+      "x": 470,
+      "y": 1621
+    },
+    "VendorPayouts.dc.html": {
+      "h": 957,
+      "is_interactive": true,
+      "page": "vendor",
+      "title": "Payouts",
+      "w": 390,
+      "x": 940,
+      "y": 3540
+    },
+    "VendorProducts.dc.html": {
+      "h": 852,
+      "is_interactive": true,
+      "page": "vendor",
+      "title": "Products",
+      "w": 390,
+      "x": 1410,
+      "y": 1621
+    },
+    "VendorPromos.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "vendor",
+      "title": "Promotions",
+      "w": 390,
+      "x": 0,
+      "y": 3540
+    },
+    "VendorReturns.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "vendor",
+      "title": "Vendor returns",
+      "w": 390,
+      "x": 3760,
+      "y": 1621
+    },
+    "VendorReviews.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "vendor",
+      "title": "Vendor reviews",
+      "w": 390,
+      "x": 1880,
+      "y": 3540
+    },
+    "VendorSettings.dc.html": {
+      "h": 1120,
+      "is_interactive": true,
+      "page": "vendor",
+      "title": "Store settings",
+      "w": 390,
+      "x": 3290,
+      "y": 3540
+    },
+    "VendorTeam.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "vendor",
+      "title": "Team",
+      "w": 390,
+      "x": 2820,
+      "y": 3540
+    },
+    "VerifyCode.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "shopper",
+      "title": "Verify code",
+      "w": 390,
+      "x": 940,
+      "y": 0
+    },
+    "Wallet.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "shopper",
+      "title": "Wallet",
+      "w": 390,
+      "x": 1410,
+      "y": 9374
+    },
+    "Welcome.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "shopper",
+      "title": "Welcome",
+      "w": 390,
+      "x": 0,
+      "y": 0
+    },
+    "Wishlist.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "shopper",
+      "title": "Wishlist",
+      "w": 390,
+      "x": 2820,
+      "y": 3275
+    },
+    "WriteReview.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "shopper",
+      "title": "Write a review",
+      "w": 390,
+      "x": 2350,
+      "y": 7886
+    }
+  },
+  "createdOnFiles": {
+    "at": "2026-12-23T09:00:00Z",
+    "v": 1
+  },
+  "designSystems": [],
+  "launch": {
+    "page": "shopper",
+    "view": "canvas"
+  },
+  "noteOrder": [
+    "row0",
+    "row1",
+    "row2",
+    "row3",
+    "row4",
+    "row5",
+    "row6",
+    "row7",
+    "row8",
+    "row9",
+    "row10",
+    "row11",
+    "row12",
+    "row13",
+    "row14",
+    "row15",
+    "row16",
+    "row17",
+    "row18",
+    "row19",
+    "row20"
+  ],
+  "notes": {
+    "row0": {
+      "kind": "title1",
+      "maxW": 1800,
+      "page": "shopper",
+      "text": "Getting in",
+      "w": 240,
+      "x": 0,
+      "y": -260
+    },
+    "row1": {
+      "kind": "title1",
+      "maxW": 3210,
+      "page": "shopper",
+      "text": "Finding products",
+      "w": 240,
+      "x": 0,
+      "y": 1024
+    },
+    "row10": {
+      "kind": "title1",
+      "maxW": 2740,
+      "page": "admin",
+      "text": "Operations",
+      "w": 240,
+      "x": 0,
+      "y": 1560
+    },
+    "row11": {
+      "kind": "title1",
+      "maxW": 3210,
+      "page": "admin",
+      "text": "Money and control",
+      "w": 240,
+      "x": 0,
+      "y": 3010
+    },
+    "row12": {
+      "kind": "title1",
+      "maxW": 2640,
+      "page": "admin",
+      "text": "Desktop console",
+      "w": 240,
+      "x": 0,
+      "y": 4624
+    },
+    "row13": {
+      "kind": "title1",
+      "maxW": 6720,
+      "page": "messages",
+      "text": "Shopper emails",
+      "w": 240,
+      "x": 0,
+      "y": -260
+    },
+    "row14": {
+      "kind": "title1",
+      "maxW": 6040,
+      "page": "messages",
+      "text": "Vendor and admin emails",
+      "w": 240,
+      "x": 0,
+      "y": 1221
+    },
+    "row15": {
+      "kind": "title1",
+      "maxW": 1400,
+      "page": "messages",
+      "text": "Push and text",
+      "w": 240,
+      "x": 0,
+      "y": 2380
+    },
+    "row16": {
+      "kind": "title1",
+      "maxW": 3680,
+      "page": "states",
+      "text": "Loading, empty and error",
+      "w": 240,
+      "x": 0,
+      "y": -260
+    },
+    "row17": {
+      "kind": "title1",
+      "maxW": 2270,
+      "page": "states",
+      "text": "Dark mode, text size and right to left",
+      "w": 240,
+      "x": 0,
+      "y": 1425
+    },
+    "row18": {
+      "kind": "title1",
+      "maxW": 2304,
+      "page": "states",
+      "text": "Tablet",
+      "w": 240,
+      "x": 0,
+      "y": 4165
+    },
+    "row19": {
+      "kind": "title1",
+      "maxW": 1400,
+      "page": "style",
+      "text": "Colour, type and components",
+      "w": 240,
+      "x": 0,
+      "y": -260
+    },
+    "row2": {
+      "kind": "title1",
+      "maxW": 3210,
+      "page": "shopper",
+      "text": "Deciding",
+      "w": 240,
+      "x": 0,
+      "y": 3015
+    },
+    "row20": {
+      "kind": "title1",
+      "maxW": 2640,
+      "page": "style",
+      "text": "How the app connects",
+      "w": 240,
+      "x": 0,
+      "y": 2569
+    },
+    "row3": {
+      "kind": "title1",
+      "maxW": 3680,
+      "page": "shopper",
+      "text": "Buying",
+      "w": 240,
+      "x": 0,
+      "y": 5755
+    },
+    "row4": {
+      "kind": "title1",
+      "maxW": 4150,
+      "page": "shopper",
+      "text": "After buying",
+      "w": 240,
+      "x": 0,
+      "y": 7626
+    },
+    "row5": {
+      "kind": "title1",
+      "maxW": 5090,
+      "page": "shopper",
+      "text": "Account",
+      "w": 240,
+      "x": 0,
+      "y": 9114
+    },
+    "row6": {
+      "kind": "title1",
+      "maxW": 3210,
+      "page": "vendor",
+      "text": "Joining",
+      "w": 240,
+      "x": 0,
+      "y": -260
+    },
+    "row7": {
+      "kind": "title1",
+      "maxW": 4150,
+      "page": "vendor",
+      "text": "Selling",
+      "w": 240,
+      "x": 0,
+      "y": 1361
+    },
+    "row8": {
+      "kind": "title1",
+      "maxW": 3680,
+      "page": "vendor",
+      "text": "Money and running the store",
+      "w": 240,
+      "x": 0,
+      "y": 3280
+    },
+    "row9": {
+      "kind": "title1",
+      "maxW": 3210,
+      "page": "admin",
+      "text": "Approvals and safety",
+      "w": 240,
+      "x": 0,
+      "y": -260
+    }
+  },
+  "order": [
+    "Main.dc.html",
+    "Welcome.dc.html",
+    "SignIn.dc.html",
+    "VerifyCode.dc.html",
+    "Interests.dc.html",
+    "Categories.dc.html",
+    "SearchSuggest.dc.html",
+    "SearchResults.dc.html",
+    "Filters.dc.html",
+    "CameraSearch.dc.html",
+    "Deals.dc.html",
+    "Product.dc.html",
+    "ProductReviews.dc.html",
+    "Questions.dc.html",
+    "SizeGuide.dc.html",
+    "Compare.dc.html",
+    "Store.dc.html",
+    "Wishlist.dc.html",
+    "Cart.dc.html",
+    "Coupons.dc.html",
+    "Checkout.dc.html",
+    "AddressForm.dc.html",
+    "DeliverySlot.dc.html",
+    "PaymentMethods.dc.html",
+    "PaymentFailed.dc.html",
+    "OrderPlaced.dc.html",
+    "Orders.dc.html",
+    "OrderDetail.dc.html",
+    "Tracking.dc.html",
+    "ReturnRequest.dc.html",
+    "RefundStatus.dc.html",
+    "WriteReview.dc.html",
+    "ChatSeller.dc.html",
+    "Help.dc.html",
+    "SupportTicket.dc.html",
+    "Account.dc.html",
+    "ProfileEdit.dc.html",
+    "Addresses.dc.html",
+    "Wallet.dc.html",
+    "Rewards.dc.html",
+    "Notifications.dc.html",
+    "NotificationPrefs.dc.html",
+    "Settings.dc.html",
+    "Security.dc.html",
+    "Privacy.dc.html",
+    "Subscriptions.dc.html",
+    "SellIntro.dc.html",
+    "ApplyBusiness.dc.html",
+    "ApplyDocuments.dc.html",
+    "ApplyPayouts.dc.html",
+    "ApplyStore.dc.html",
+    "VendorInReview.dc.html",
+    "VendorChanges.dc.html",
+    "VendorHome.dc.html",
+    "VendorOrders.dc.html",
+    "VendorOrder.dc.html",
+    "VendorProducts.dc.html",
+    "ProductAdd.dc.html",
+    "ProductVariants.dc.html",
+    "BulkImport.dc.html",
+    "Inventory.dc.html",
+    "VendorReturns.dc.html",
+    "VendorPromos.dc.html",
+    "PromoCreate.dc.html",
+    "VendorPayouts.dc.html",
+    "VendorInsights.dc.html",
+    "VendorReviews.dc.html",
+    "VendorHealth.dc.html",
+    "VendorTeam.dc.html",
+    "VendorSettings.dc.html",
+    "AdminHome.dc.html",
+    "AdminQueue.dc.html",
+    "AdminVendorReview.dc.html",
+    "AdminDecision.dc.html",
+    "AdminProducts.dc.html",
+    "AdminReviews.dc.html",
+    "AdminDispute.dc.html",
+    "AdminOrders.dc.html",
+    "AdminPeople.dc.html",
+    "AdminUser.dc.html",
+    "AdminCategories.dc.html",
+    "AdminContent.dc.html",
+    "AdminCampaign.dc.html",
+    "AdminCommission.dc.html",
+    "AdminPayouts.dc.html",
+    "AdminReports.dc.html",
+    "AdminEmails.dc.html",
+    "AdminEmailEditor.dc.html",
+    "AdminRoles.dc.html",
+    "AdminSettings.dc.html",
+    "DeskOverview.dc.html",
+    "DeskVendorReview.dc.html",
+    "EmailVerify.dc.html",
+    "EmailReset.dc.html",
+    "EmailOrder.dc.html",
+    "EmailShipped.dc.html",
+    "EmailDelivered.dc.html",
+    "EmailRefund.dc.html",
+    "EmailCart.dc.html",
+    "EmailDrop.dc.html",
+    "EmailSignIn.dc.html",
+    "EmailPayFailed.dc.html",
+    "EmailVendorReceived.dc.html",
+    "EmailVendorChanges.dc.html",
+    "EmailVendorApproved.dc.html",
+    "EmailVendorRejected.dc.html",
+    "EmailVendorOrder.dc.html",
+    "EmailPayout.dc.html",
+    "EmailAdmin.dc.html",
+    "EmailLate.dc.html",
+    "EmailDispute.dc.html",
+    "PushShopper.dc.html",
+    "PushVendor.dc.html",
+    "SmsExamples.dc.html",
+    "HomeLoading.dc.html",
+    "Offline.dc.html",
+    "CartEmpty.dc.html",
+    "NoResults.dc.html",
+    "ServerError.dc.html",
+    "OutOfStock.dc.html",
+    "UpdateNeeded.dc.html",
+    "Maintenance.dc.html",
+    "HomeDark.dc.html",
+    "ProductDark.dc.html",
+    "OrdersDark.dc.html",
+    "HomeLargeText.dc.html",
+    "HomeArabic.dc.html",
+    "HomeTablet.dc.html",
+    "ProductTablet.dc.html",
+    "StyleGuide.dc.html",
+    "JourneyVendor.dc.html",
+    "JourneyOrder.dc.html"
+  ],
+  "pages": [
+    {
+      "id": "shopper",
+      "name": "Shopper"
+    },
+    {
+      "id": "vendor",
+      "name": "Vendor"
+    },
+    {
+      "id": "admin",
+      "name": "Admin"
+    },
+    {
+      "id": "messages",
+      "name": "Emails and alerts"
+    },
+    {
+      "id": "states",
+      "name": "States and sizes"
+    },
+    {
+      "id": "style",
+      "name": "Style guide"
+    }
+  ],
+  "title": "Marketplace app design"
+}
