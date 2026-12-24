@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!--
+    S14 results, S11 typo matching, S9 a category's products, S16 deals.
+    Design: docs/design/SearchResults.dc.html, empty: NoResults.dc.html.
+    The query stays in the field. Long lists are virtualised (P4) and load 20 at a time.
+    Not here yet: filters (S15) and suggestions while typing (S10).
+-->
+<ContentPage x:Class="Parcelo.Features.Shopper.SearchResultsPage"
+             xmlns:vm="clr-namespace:Parcelo.Core.ViewModels.Shopper;assembly=Parcelo.Core"
+             xmlns:models="clr-namespace:Parcelo.Core.Models;assembly=Parcelo.Core"
+             xmlns:controls="clr-namespace:Parcelo.Controls"
+             x:DataType="vm:SearchViewModel"
+             Title="{Binding Title}">
+
+    <Grid RowDefinitions="Auto,Auto,*">
+
+        <VerticalStackLayout Grid.Row="0" Padding="16,8,16,12" Spacing="12"
+                             BackgroundColor="{AppThemeBinding Light={StaticResource Surface}, Dark={StaticResource SurfaceDark}}">
+            <controls:SearchField Text="{Binding SearchText}" Command="{Binding SearchCommand}" />
+            <VerticalStackLayout>
+                <Label Text="{Binding HeadingPrefix}" Style="{StaticResource MutedLabel}" IsVisible="{Binding HasHeadingPrefix}" />
+                <Label Text="{Binding Heading}" Style="{StaticResource Heading2}" />
+            </VerticalStackLayout>
+            <Grid ColumnDefinitions="*,Auto" IsVisible="{Binding HasResults}">
+                <Label Text="{Binding CountText}" Style="{StaticResource LabelText}" VerticalOptions="Center" />
+                <HorizontalStackLayout Grid.Column="1" Spacing="6">
+                    <Label Text="Sort by" Style="{StaticResource MutedLabel}" VerticalOptions="Center" />
+                    <Picker ItemsSource="{x:Static vm:SearchViewModel.SortChoices}" SelectedIndex="{Binding SortIndex}"
+                            FontFamily="HankenSemiBold" FontSize="14" MinimumWidthRequest="140"
+                            SemanticProperties.Description="Sort by" />
+                </HorizontalStackLayout>
+            </Grid>
+        </VerticalStackLayout>
+
+        <!-- Loading -->
+        <Grid Grid.Row="2" ColumnDefinitions="*,*" RowDefinitions="230,230" ColumnSpacing="12" RowSpacing="12" Padding="16"
+              IsVisible="{Binding IsLoading}" VerticalOptions="Start" SemanticProperties.Description="Loading">
+            <BoxView Style="{StaticResource PlaceholderBox}" CornerRadius="14" />
+            <BoxView Grid.Column="1" Style="{StaticResource PlaceholderBox}" CornerRadius="14" />
+            <BoxView Grid.Row="1" Style="{StaticResource PlaceholderBox}" CornerRadius="14" />
+            <BoxView Grid.Row="1" Grid.Column="1" Style="{StaticResource PlaceholderBox}" CornerRadius="14" />
+        </Grid>
+
+        <!-- Couldn't load -->
+        <VerticalStackLayout Grid.Row="2" IsVisible="{Binding HasError}" Padding="24" Spacing="16" VerticalOptions="Center">
+            <Label Text="{Binding ErrorMessage}" HorizontalTextAlignment="Center" />
+            <Button Text="Try again" Command="{Binding RetryCommand}" HorizontalOptions="Center" />
+        </VerticalStackLayout>
+
+        <!-- Nothing found -->
+        <VerticalStackLayout Grid.Row="2" IsVisible="{Binding IsEmpty}" Padding="24" Spacing="8">
+            <Label Text="{Binding EmptyTitle}" Style="{StaticResource Heading3}" />
+            <Label Text="Try fewer words, or check the spelling." Style="{StaticResource MutedLabel}" />
+        </VerticalStackLayout>
+
+        <!-- Results -->
+        <CollectionView Grid.Row="2" IsVisible="{Binding HasResults}" ItemsSource="{Binding Results}"
+                        SelectionMode="None" Margin="10,6"
+                        RemainingItemsThreshold="6" RemainingItemsThresholdReachedCommand="{Binding LoadMoreCommand}">
+            <CollectionView.ItemsLayout>
+                <GridItemsLayout Orientation="Vertical" Span="2" />
+            </CollectionView.ItemsLayout>
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="models:ProductCard">
+                    <controls:ProductTile Padding="6">
+                        <controls:ProductTile.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnProductTapped" CommandParameter="{Binding .}" />
+                        </controls:ProductTile.GestureRecognizers>
+                    </controls:ProductTile>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+            <CollectionView.Footer>
+                <ActivityIndicator IsRunning="{Binding IsLoadingMore}" IsVisible="{Binding IsLoadingMore}" Margin="16" />
+            </CollectionView.Footer>
+        </CollectionView>
+    </Grid>
+</ContentPage>

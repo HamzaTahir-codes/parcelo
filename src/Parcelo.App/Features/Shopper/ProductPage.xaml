@@ -1,0 +1,265 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!--
+    The product page: S18 gallery with pinch and double-tap zoom, S19 variants, S20 price and delivery,
+    S21 details, S29 share and report, S30 add to cart. Design: docs/design/Product.dc.html.
+    Not here yet: wishlist (S27), reviews list (S22), questions (S23), size guide (S24), store page (S26),
+    compare (S25) and "Buy now" (it comes with checkout).
+-->
+<ContentPage x:Class="Parcelo.Features.Shopper.ProductPage"
+             xmlns:vm="clr-namespace:Parcelo.Core.ViewModels.Shopper;assembly=Parcelo.Core"
+             xmlns:models="clr-namespace:Parcelo.Core.Models;assembly=Parcelo.Core"
+             xmlns:controls="clr-namespace:Parcelo.Controls"
+             xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+             x:DataType="vm:ProductViewModel"
+             Title="">
+
+    <ContentPage.ToolbarItems>
+        <ToolbarItem Text="Share" IconImageSource="icon_share.png" Command="{Binding ShareCommand}"
+                     SemanticProperties.Description="Share" />
+    </ContentPage.ToolbarItems>
+
+    <Grid RowDefinitions="*,Auto">
+
+        <!-- Loading -->
+        <VerticalStackLayout IsVisible="{Binding IsLoading}" Spacing="12" SemanticProperties.Description="Loading">
+            <BoxView Style="{StaticResource PlaceholderBox}" HeightRequest="360" CornerRadius="0" />
+            <BoxView Style="{StaticResource PlaceholderBox}" HeightRequest="16" WidthRequest="120" HorizontalOptions="Start" Margin="16,0" />
+            <BoxView Style="{StaticResource PlaceholderBox}" HeightRequest="28" Margin="16,0" />
+            <BoxView Style="{StaticResource PlaceholderBox}" HeightRequest="32" WidthRequest="140" HorizontalOptions="Start" Margin="16,0" />
+        </VerticalStackLayout>
+
+        <!-- Couldn't load, or no longer live -->
+        <VerticalStackLayout IsVisible="{Binding HasError}" Padding="24" Spacing="16" VerticalOptions="Center">
+            <Label Text="{Binding ErrorMessage}" HorizontalTextAlignment="Center" />
+            <Button Text="Try again" Command="{Binding RetryCommand}" HorizontalOptions="Center" />
+        </VerticalStackLayout>
+
+        <ScrollView IsVisible="{Binding ShowContent}">
+            <VerticalStackLayout Spacing="8" Padding="0,0,0,16">
+
+                <!-- Gallery (S18) -->
+                <Grid HeightRequest="360"
+                      BackgroundColor="{AppThemeBinding Light={StaticResource Surface}, Dark={StaticResource SurfaceDark}}">
+                    <CarouselView x:Name="Gallery" ItemsSource="{Binding Images}" Position="{Binding ImagePosition}"
+                                  IsVisible="{Binding HasImages}" Loop="False">
+                        <CarouselView.ItemTemplate>
+                            <DataTemplate x:DataType="models:ProductImage">
+                                <controls:ZoomImage Source="{Binding Url}" ZoomChanged="OnZoomChanged"
+                                                    SemanticProperties.Description="{Binding AltText}"
+                                                    SemanticProperties.Hint="Pinch or double tap to zoom" />
+                            </DataTemplate>
+                        </CarouselView.ItemTemplate>
+                    </CarouselView>
+                    <VerticalStackLayout IsVisible="{Binding HasImages, Converter={toolkit:InvertedBoolConverter}}"
+                                         VerticalOptions="Center" HorizontalOptions="Center" Spacing="8">
+                        <Image Source="icon_photo.png" WidthRequest="48" HeightRequest="48">
+                            <Image.Behaviors>
+                                <toolkit:IconTintColorBehavior
+                                    TintColor="{AppThemeBinding Light={StaticResource MutedText}, Dark={StaticResource MutedTextDark}}" />
+                            </Image.Behaviors>
+                        </Image>
+                    </VerticalStackLayout>
+                    <IndicatorView x:Name="Dots" VerticalOptions="End" HorizontalOptions="Center" Margin="0,0,0,16"
+                                   IndicatorColor="{AppThemeBinding Light={StaticResource Border}, Dark={StaticResource BorderDark}}"
+                                   SelectedIndicatorColor="{AppThemeBinding Light={StaticResource Green}, Dark={StaticResource AccentDark}}"
+                                   IsVisible="{Binding HasImages}" />
+                    <Border BackgroundColor="{StaticResource Ink}" StrokeShape="RoundRectangle 12" Padding="10,4"
+                            VerticalOptions="End" HorizontalOptions="End" Margin="12">
+                        <Label Text="{Binding PhotoCountText}" FontFamily="HankenSemiBold" FontSize="13"
+                               TextColor="{StaticResource White}" />
+                    </Border>
+                </Grid>
+
+                <!-- Title, store, rating -->
+                <Border Style="{StaticResource Section}">
+                    <VerticalStackLayout Spacing="8">
+                        <Label Text="{Binding StoreName}" Style="{StaticResource LabelText}"
+                               TextColor="{AppThemeBinding Light={StaticResource Green}, Dark={StaticResource AccentDark}}" />
+                        <Label Text="{Binding Product.Title}" Style="{StaticResource Heading2}" FontSize="22" />
+                        <HorizontalStackLayout Spacing="6" IsVisible="{Binding HasRating}">
+                            <Image Source="icon_star.png" WidthRequest="16" HeightRequest="16" VerticalOptions="Center">
+                                <Image.Behaviors>
+                                    <toolkit:IconTintColorBehavior
+                                        TintColor="{AppThemeBinding Light={StaticResource Star}, Dark={StaticResource StarDark}}" />
+                                </Image.Behaviors>
+                            </Image>
+                            <Label Text="{Binding RatingText}" Style="{StaticResource LabelText}" />
+                            <Label Text="{Binding RatingCountText}" Style="{StaticResource MutedLabel}" />
+                        </HorizontalStackLayout>
+                        <Border Style="{StaticResource StatusGood}">
+                            <Label Text="Verified store" Style="{StaticResource StatusText}" TextColor="{StaticResource GoodText}" />
+                        </Border>
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- Price, stock and variants (S19, S20) -->
+                <Border Style="{StaticResource Section}">
+                    <VerticalStackLayout Spacing="12">
+                        <VerticalStackLayout Spacing="4">
+                            <HorizontalStackLayout Spacing="8">
+                                <Label Text="{Binding PriceText}" Style="{StaticResource Price}" FontSize="28" />
+                                <Label Text="{Binding WasPriceText}" Style="{StaticResource WasPrice}" FontSize="16"
+                                       IsVisible="{Binding HasDiscount}" VerticalOptions="Center" />
+                                <Border Style="{StaticResource StatusDeal}" IsVisible="{Binding HasDiscount}" VerticalOptions="Center">
+                                    <Label Text="{Binding DiscountText}" Style="{StaticResource StatusText}" TextColor="{StaticResource Ink}" />
+                                </Border>
+                            </HorizontalStackLayout>
+                            <Label Text="Tax and delivery shown in your cart" Style="{StaticResource MutedLabel}" />
+                        </VerticalStackLayout>
+
+                        <!-- Colour never works alone: each state is named (spec rule). -->
+                        <Grid>
+                            <Border Style="{StaticResource StatusGood}" IsVisible="{Binding IsInStock}">
+                                <Label Text="{Binding StockText}" Style="{StaticResource StatusText}" TextColor="{StaticResource GoodText}" />
+                            </Border>
+                            <Border Style="{StaticResource StatusWarning}" IsVisible="{Binding IsLowStock}">
+                                <Label Text="{Binding StockText}" Style="{StaticResource StatusText}" TextColor="{StaticResource WarningText}" />
+                            </Border>
+                            <Border Style="{StaticResource StatusError}" IsVisible="{Binding IsSoldOut}">
+                                <Label Text="{Binding StockText}" Style="{StaticResource StatusText}" TextColor="{StaticResource ErrorText}" />
+                            </Border>
+                        </Grid>
+
+                        <VerticalStackLayout BindableLayout.ItemsSource="{Binding OptionGroups}" Spacing="12">
+                            <BindableLayout.ItemTemplate>
+                                <DataTemplate x:DataType="vm:OptionGroup">
+                                    <VerticalStackLayout Spacing="8">
+                                        <Label Text="{Binding Label}" Style="{StaticResource LabelText}" />
+                                        <FlexLayout BindableLayout.ItemsSource="{Binding Values}" Wrap="Wrap">
+                                            <BindableLayout.ItemTemplate>
+                                                <DataTemplate x:DataType="vm:OptionValue">
+                                                    <Border Style="{StaticResource Chip}" Margin="0,0,8,8"
+                                                            SemanticProperties.Description="{Binding Description}">
+                                                        <Border.GestureRecognizers>
+                                                            <TapGestureRecognizer Tapped="OnOptionTapped" CommandParameter="{Binding .}" />
+                                                        </Border.GestureRecognizers>
+                                                        <Border.Triggers>
+                                                            <DataTrigger TargetType="Border" Binding="{Binding IsSelected}" Value="True">
+                                                                <Setter Property="StrokeThickness" Value="2" />
+                                                                <Setter Property="Stroke"
+                                                                        Value="{AppThemeBinding Light={StaticResource Green}, Dark={StaticResource AccentDark}}" />
+                                                                <Setter Property="BackgroundColor"
+                                                                        Value="{AppThemeBinding Light={StaticResource GoodTint}, Dark={StaticResource BorderDark}}" />
+                                                            </DataTrigger>
+                                                        </Border.Triggers>
+                                                        <Label Text="{Binding Value}" FontFamily="HankenSemiBold" FontSize="15"
+                                                               VerticalOptions="Center" HorizontalOptions="Center">
+                                                            <Label.Triggers>
+                                                                <DataTrigger TargetType="Label" Binding="{Binding IsAvailable}" Value="False">
+                                                                    <Setter Property="TextDecorations" Value="Strikethrough" />
+                                                                    <Setter Property="TextColor"
+                                                                            Value="{AppThemeBinding Light={StaticResource MutedText}, Dark={StaticResource MutedTextDark}}" />
+                                                                </DataTrigger>
+                                                            </Label.Triggers>
+                                                        </Label>
+                                                    </Border>
+                                                </DataTemplate>
+                                            </BindableLayout.ItemTemplate>
+                                        </FlexLayout>
+                                    </VerticalStackLayout>
+                                </DataTemplate>
+                            </BindableLayout.ItemTemplate>
+                        </VerticalStackLayout>
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- Delivery, returns, protection (S20) -->
+                <Border Style="{StaticResource Section}">
+                    <VerticalStackLayout Spacing="12">
+                        <Border Style="{StaticResource StatusWarning}" IsVisible="{Binding IsOnHoliday}" HorizontalOptions="Fill" Padding="12,8">
+                            <Label Text="{Binding HolidayText}" TextColor="{StaticResource WarningText}" />
+                        </Border>
+                        <VerticalStackLayout>
+                            <Label Text="{Binding DeliveryText}" Style="{StaticResource LabelText}" FontSize="15" />
+                            <Label Text="The arrival date is shown at checkout." Style="{StaticResource MutedLabel}" />
+                        </VerticalStackLayout>
+                        <VerticalStackLayout>
+                            <Label Text="{Binding ReturnsText}" Style="{StaticResource LabelText}" FontSize="15" />
+                            <Label Text="Drop off or home pickup" Style="{StaticResource MutedLabel}" />
+                        </VerticalStackLayout>
+                        <VerticalStackLayout>
+                            <Label Text="Buyer protection" Style="{StaticResource LabelText}" FontSize="15" />
+                            <Label Text="Refund if it doesn't arrive or isn't as described" Style="{StaticResource MutedLabel}" />
+                        </VerticalStackLayout>
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- Description and specifications (S21) -->
+                <Border Style="{StaticResource Section}" IsVisible="{Binding HasDescription}">
+                    <VerticalStackLayout Spacing="8">
+                        <Label Text="Description" Style="{StaticResource Heading3}" />
+                        <Label Text="{Binding Product.Description}" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <Border Style="{StaticResource Section}" IsVisible="{Binding HasSpecifications}">
+                    <VerticalStackLayout Spacing="8">
+                        <Label Text="Specifications" Style="{StaticResource Heading3}" />
+                        <VerticalStackLayout BindableLayout.ItemsSource="{Binding Product.Specifications}" Spacing="6">
+                            <BindableLayout.ItemTemplate>
+                                <DataTemplate x:DataType="models:Specification">
+                                    <Grid ColumnDefinitions="2*,3*" ColumnSpacing="12">
+                                        <Label Text="{Binding Name}" Style="{StaticResource MutedLabel}" />
+                                        <Label Grid.Column="1" Text="{Binding Value}" />
+                                    </Grid>
+                                </DataTemplate>
+                            </BindableLayout.ItemTemplate>
+                        </VerticalStackLayout>
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- Seller and reviews -->
+                <Border Style="{StaticResource Section}">
+                    <VerticalStackLayout Spacing="4">
+                        <Label Text="{Binding StoreName, StringFormat='Sold by {0}'}" Style="{StaticResource Heading3}" />
+                        <Label Text="Independent store, verified business." Style="{StaticResource MutedLabel}" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <Border Style="{StaticResource Section}">
+                    <VerticalStackLayout Spacing="4">
+                        <Label Text="Reviews" Style="{StaticResource Heading3}" />
+                        <HorizontalStackLayout Spacing="6" IsVisible="{Binding HasRating}">
+                            <Label Text="{Binding RatingText}" Style="{StaticResource Price}" FontSize="22" />
+                            <Label Text="{Binding RatingCountText}" Style="{StaticResource MutedLabel}" VerticalOptions="Center" />
+                        </HorizontalStackLayout>
+                        <Label Text="No reviews yet." Style="{StaticResource MutedLabel}"
+                               IsVisible="{Binding HasRating, Converter={toolkit:InvertedBoolConverter}}" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- Similar products -->
+                <Border Style="{StaticResource Section}" Padding="10,16" IsVisible="{Binding HasSimilar}">
+                    <VerticalStackLayout Spacing="8">
+                        <Label Text="Similar products" Style="{StaticResource Heading3}" Margin="6,0" />
+                        <CollectionView ItemsSource="{Binding Similar}" SelectionMode="None" HeightRequest="290">
+                            <CollectionView.ItemsLayout>
+                                <LinearItemsLayout Orientation="Horizontal" />
+                            </CollectionView.ItemsLayout>
+                            <CollectionView.ItemTemplate>
+                                <DataTemplate x:DataType="models:ProductCard">
+                                    <controls:ProductTile WidthRequest="172" Padding="6">
+                                        <controls:ProductTile.GestureRecognizers>
+                                            <TapGestureRecognizer Tapped="OnProductTapped" CommandParameter="{Binding .}" />
+                                        </controls:ProductTile.GestureRecognizers>
+                                    </controls:ProductTile>
+                                </DataTemplate>
+                            </CollectionView.ItemTemplate>
+                        </CollectionView>
+                    </VerticalStackLayout>
+                </Border>
+
+                <Button Text="Report this listing" Style="{StaticResource SmallButton}" Command="{Binding ReportCommand}"
+                        HorizontalOptions="Start" Margin="16,8" />
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <!-- The one main button, at the bottom -->
+        <Border Grid.Row="1" IsVisible="{Binding ShowContent}" Padding="16,12"
+                BackgroundColor="{AppThemeBinding Light={StaticResource Surface}, Dark={StaticResource SurfaceDark}}"
+                Stroke="{AppThemeBinding Light={StaticResource Border}, Dark={StaticResource BorderDark}}"
+                StrokeThickness="1">
+            <Button Text="{Binding AddButtonText}" Command="{Binding AddToCartCommand}" />
+        </Border>
+    </Grid>
+</ContentPage>

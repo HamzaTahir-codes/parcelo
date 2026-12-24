@@ -86,10 +86,21 @@ In the app:
 - `Resources/Raw/supabase.json` holds the project URL and **publishable (anon) key**. That key is meant to
   ship inside apps, so it can be committed; row-level security is what protects the data. The **secret
   (service_role) key must never go in the app or the repo.**
-- View models depend on interfaces in Core (for example `IProductCatalog`); App implements them with
-  Supabase.
+- `Backend/SupabaseSessionService.cs` starts a guest session (anonymous sign-in) when someone first needs
+  one, such as adding to the cart (S1).
+- View models depend on interfaces in `Parcelo.Core/Services` (`ICatalogService`, `ICartService`,
+  `ISessionService`, `INavigator`, `IFeedback`). App implements them: `Backend/Catalogue/` with Supabase,
+  `Services/` with Shell, snackbars and the share sheet.
+- Screens read through database functions, one call per screen (`home_feed`, `search_products`,
+  `product_detail`…), not table by table. The JSON they return maps to records in
+  `Backend/Catalogue/CatalogueJson.cs` (source-generated, so it survives trimming) and then to Core models.
+- Shared controls live in `Controls/`: `SearchField` (with the yellow button), `ProductTile`, `ZoomImage`.
+- Navigation: tabs in `AppShell.xaml`; screens on top of a tab are routes registered in `AppShell.xaml.cs`
+  (`product`, `results`). Parameters arrive in the page's `ApplyQueryAttributes`, which hands them to the
+  view model. Taps inside item templates go to a page handler, which calls the view model's command.
 
 The schema is SQL migrations in `supabase/migrations/` (48 tables, row-level security on all of them).
+`supabase/seed/demo_catalogue.sql` adds demo stores and products for testing by hand.
 `docs/database.md` lists them, explains how to apply them, and gives the rules for new ones. Edge Functions
 will go in `supabase/functions/`. Free-plan limits: the project pauses after a week without use, 500 MB database, no backups. Move to
 Pro before launch.

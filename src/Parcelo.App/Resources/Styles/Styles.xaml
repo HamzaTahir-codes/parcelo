@@ -233,6 +233,52 @@
         <Setter Property="StrokeShape" Value="RoundRectangle 14" />
     </Style>
 
+    <!-- The "parcelo" wordmark in the Home header. A placeholder until the brand is chosen. -->
+    <Style x:Key="Wordmark" TargetType="Label">
+        <Setter Property="FontFamily" Value="BricolageBold" />
+        <Setter Property="FontSize" Value="24" />
+        <Setter Property="CharacterSpacing" Value="-0.4" />
+        <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource Green}, Dark={StaticResource AccentDark}}" />
+    </Style>
+
+    <!-- Text links such as "See all": underlined, 44 tall (P10). -->
+    <Style x:Key="LinkButton" TargetType="Button">
+        <Setter Property="FontSize" Value="14" />
+        <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource Green}, Dark={StaticResource AccentDark}}" />
+        <Setter Property="BackgroundColor" Value="Transparent" />
+        <Setter Property="BorderWidth" Value="0" />
+        <Setter Property="Padding" Value="8,0" />
+        <Setter Property="MinimumHeightRequest" Value="{StaticResource TouchTarget}" />
+    </Style>
+
+    <!-- The old price next to a sale price. -->
+    <Style x:Key="WasPrice" TargetType="Label" BasedOn="{StaticResource MutedLabel}">
+        <Setter Property="TextDecorations" Value="Strikethrough" />
+    </Style>
+
+    <!-- Grey blocks the shape of the content, shown while it loads (P2). -->
+    <Style x:Key="PlaceholderBox" TargetType="BoxView">
+        <Setter Property="Color" Value="{AppThemeBinding Light={StaticResource NeutralTint}, Dark={StaticResource BorderDark}}" />
+        <Setter Property="CornerRadius" Value="8" />
+    </Style>
+
+    <!-- A choice chip such as a size or colour. The chosen one gets a green outline and tint. -->
+    <Style x:Key="Chip" TargetType="Border">
+        <Setter Property="StrokeThickness" Value="1.5" />
+        <Setter Property="Stroke" Value="{AppThemeBinding Light={StaticResource FieldBorder}, Dark={StaticResource FieldBorderDark}}" />
+        <Setter Property="StrokeShape" Value="RoundRectangle 12" />
+        <Setter Property="BackgroundColor" Value="{AppThemeBinding Light={StaticResource Surface}, Dark={StaticResource SurfaceDark}}" />
+        <Setter Property="Padding" Value="14,0" />
+        <Setter Property="MinimumHeightRequest" Value="{StaticResource TouchTarget}" />
+        <Setter Property="MinimumWidthRequest" Value="{StaticResource TouchTarget}" />
+    </Style>
+
+    <!-- The yellow strip at the top of Home (S8, S16). Ink on yellow in both themes. -->
+    <Style x:Key="DealsStripBox" TargetType="Border">
+        <Setter Property="BackgroundColor" Value="{StaticResource Yellow}" />
+        <Setter Property="Padding" Value="16,14" />
+    </Style>
+
     <!-- Status labels: 13 px 600, padding 3x8, radius 6. Text always names the state. -->
     <Style x:Key="StatusLabel" TargetType="Border">
         <Setter Property="StrokeShape" Value="RoundRectangle 6" />
